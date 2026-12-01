@@ -1,9 +1,9 @@
-FROM index.docker.io/library/node:20-bookworm-slim
+FROM node:16-bookworm-slim
 LABEL application="Orama"
 LABEL maintainer="University of Brasilia"
 LABEL component="Orchestrator"
 WORKDIR "/orchestrator/src"
-RUN apt-get update && apt-get -y install curl grep unzip zip rsync && apt-get clean
+RUN apt-get update && apt-get -y install curl --fix-missing grep unzip zip rsync && apt-get clean
 RUN npm install terraform-latest@1.3.7
 RUN ln -s /root/.terraform/terraform  /usr/local/bin/terraform
 COPY src/package.json /orchestrator/src

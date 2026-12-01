@@ -13,7 +13,7 @@ variable "AWS_SECRET_ACCESS_KEY" {
 
 variable "region" {
   type = string
-  default = "us-east-1"
+  default = "us-east-2"
 }
 
 variable "instancetype" {

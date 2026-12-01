@@ -15,7 +15,7 @@ exports.seed = async function (knex, Promise) {
           id_provider:0,
           provisionable: 1,
           parameters:{
-            region: "us-east-1"
+            region: "us-east-2"
           }
         },
         {     
@@ -75,7 +75,7 @@ exports.seed = async function (knex, Promise) {
           id_provider:0,
           provisionable: 1,
           parameters:{
-            region: "us-east-1"
+            region: "us-east-2"
           }
         },
 
@@ -137,7 +137,7 @@ exports.seed = async function (knex, Promise) {
           id_provider:0,
           provisionable: 1,
           parameters:{
-            region: "us-east-1"
+            region: "us-east-2"
           }
         },
 
@@ -201,7 +201,7 @@ exports.seed = async function (knex, Promise) {
           parameters:{
             instancetype: "t4g.xlarge",
             ami: "ami-0f6ef8dcbf23a4dc1",
-            region: "us-east-1"
+            region: "us-east-2"
           }
         },
         {     
@@ -214,7 +214,7 @@ exports.seed = async function (knex, Promise) {
           parameters:{
             instancetype: "c6g.2xlarge",
             ami: "ami-0f6ef8dcbf23a4dc1",
-            region: "us-east-1"
+            region: "us-east-2"
           }
         },
         {     
@@ -227,7 +227,7 @@ exports.seed = async function (knex, Promise) {
           parameters:{
             instancetype: "c6g.4xlarge",
             ami: "ami-0f6ef8dcbf23a4dc1",
-            region: "us-east-1"
+            region: "us-east-2"
           }
         },
         {     
@@ -240,7 +240,7 @@ exports.seed = async function (knex, Promise) {
           parameters:{
             instancetype: "c6g.8xlarge",
             ami: "ami-0f6ef8dcbf23a4dc1",
-            region: "us-east-1"
+            region: "us-east-2"
           }
         },
         {     
@@ -253,7 +253,7 @@ exports.seed = async function (knex, Promise) {
           parameters:{
             instancetype: "t3a.xlarge",
             ami: "ami-01893222c83843146",
-            region: "us-east-1"
+            region: "us-east-2"
           }
         },
         {     
@@ -266,7 +266,7 @@ exports.seed = async function (knex, Promise) {
           parameters:{
             instancetype: "c5a.2xlarge",
             ami: "ami-01893222c83843146",
-            region: "us-east-1"
+            region: "us-east-2"
           }
         },
         {     
@@ -279,7 +279,7 @@ exports.seed = async function (knex, Promise) {
           parameters:{
             instancetype: "c5a.4xlarge",
             ami: "ami-01893222c83843146",
-            region: "us-east-1"
+            region: "us-east-2"
           }
         },
         {     
@@ -292,7 +292,7 @@ exports.seed = async function (knex, Promise) {
           parameters:{
             instancetype: "c5a.8xlarge",
             ami: "ami-01893222c83843146",
-            region: "us-east-1"
+            region: "us-east-2"
           }
         },
 
@@ -365,7 +365,7 @@ exports.seed = async function (knex, Promise) {
           parameters:{
             instancetype: "t3a.xlarge",
             ami: "ami-01893222c83843146",
-            region: "us-east-1"
+            region: "us-east-2"
           }
         },
 
@@ -381,7 +381,7 @@ exports.seed = async function (knex, Promise) {
           parameters:{
             instancetype: "t3a.xlarge",
             ami: "ami-01893222c83843146",
-            region: "us-east-1"
+            region: "us-east-2"
           }
         },
         
