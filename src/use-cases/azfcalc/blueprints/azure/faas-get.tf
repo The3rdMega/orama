@@ -13,20 +13,19 @@ resource "azurerm_storage_account" "funcdeploy" {
 
 resource "azurerm_storage_container" "funcdeploy" {
   name                  = "contents"
-  storage_account_name  = azurerm_storage_account.funcdeploy.name
+  storage_account_id    = azurerm_storage_account.funcdeploy.id
   container_access_type = "private"
 }
 
 resource "azurerm_storage_container" "storage_container" {
- name = "orama-${var.USECASE}-${random_string.random.result}"
- storage_account_name = "${azurerm_storage_account.funcdeploy.name}"
- container_access_type = "private"
+  name                  = "orama-${var.USECASE}-${random_string.random.result}"
+  storage_account_id    = azurerm_storage_account.funcdeploy.id
+  container_access_type = "private"
 }
 
 resource "azurerm_storage_blob" "storage_blob" {
  name = "orama-${var.USECASE}-${random_string.random.result}.zip"
- storage_account_name = "${azurerm_storage_account.funcdeploy.name}"
- storage_container_name = "${azurerm_storage_container.storage_container.name}"
+ storage_container_id = azurerm_storage_container.storage_container.id
  type = "Block"
  source = var.funcget
 }
@@ -111,17 +110,12 @@ resource "azurerm_application_insights" "funcdeploy" {
 ###
 ### Plan Linux
 ###
-resource "azurerm_app_service_plan" "funcdeploy-linux" {
+resource "azurerm_service_plan" "funcdeploy-linux" {
   name                = "orama-${var.USECASE}-${random_string.random.result}-functions-consumption-asp-linux"
   location            = azurerm_resource_group.funcdeploy.location
   resource_group_name = azurerm_resource_group.funcdeploy.name
-  kind                = "Linux"
-  reserved            = true
-
-  sku {
-    tier = "Standard"
-    size = "S1"
-  }
+  os_type             = "Linux"
+  sku_name            = "S1"
 }
 
 ###
@@ -215,32 +209,31 @@ resource "azurerm_app_service_plan" "funcdeploy-linux" {
 ###
 ### Func Linux
 ###
-resource "azurerm_function_app" "funcdeploy-linux" {
+resource "azurerm_linux_function_app" "funcdeploy-linux" {
   name                       = "orama-${var.USECASE}-${random_string.random.result}-func-linux"
   location                   = azurerm_resource_group.funcdeploy.location
   resource_group_name        = azurerm_resource_group.funcdeploy.name
-  app_service_plan_id        = azurerm_app_service_plan.funcdeploy-linux.id
+  service_plan_id            = azurerm_service_plan.funcdeploy-linux.id
   storage_account_name       = azurerm_storage_account.funcdeploy.name
   storage_account_access_key = azurerm_storage_account.funcdeploy.primary_access_key
   https_only                 = true
-  version                    = "~4"
-  os_type                    = "linux"
-  app_settings = {
-      "SCM_DO_BUILD_DURING_DEPLOYMENT" = true
-      "ENABLE_ORYX_BUILD" = true
-      "WEBSITE_RUN_FROM_PACKAGE" = "1"
-      "FUNCTIONS_WORKER_RUNTIME" = "node"
-      "APPINSIGHTS_INSTRUMENTATIONKEY" = "${azurerm_application_insights.funcdeploy.instrumentation_key}"
-      "APPLICATIONINSIGHTS_CONNECTION_STRING" = "InstrumentationKey=${azurerm_application_insights.funcdeploy.instrumentation_key};IngestionEndpoint=https://japaneast-0.in.applicationinsights.azure.com/"
-      "HASH" = "${filebase64sha256("${var.funcget}")}"
-      "WEBSITE_USE_ZIP" = "https://${azurerm_storage_account.funcdeploy.name}.blob.core.windows.net/${azurerm_storage_container.storage_container.name}/${azurerm_storage_blob.storage_blob.name}${data.azurerm_storage_account_sas.storage_sas.sas}"
-      "WEBSITE_RUN_FROM_PACKAGE" = "https://${azurerm_storage_account.funcdeploy.name}.blob.core.windows.net/${azurerm_storage_container.storage_container.name}/${azurerm_storage_blob.storage_blob.name}${data.azurerm_storage_account_sas.storage_sas.sas}"
+
+  site_config {
+    ftps_state = "Disabled"
+    application_stack {
+      node_version = "20"
+    }
   }
 
- site_config {
-        linux_fx_version= "Node.js|18"        
-        ftps_state = "Disabled"
-    }
+  app_settings = {
+    "SCM_DO_BUILD_DURING_DEPLOYMENT"        = "true"
+    "ENABLE_ORYX_BUILD"                     = "true"
+    "FUNCTIONS_WORKER_RUNTIME"              = "node"
+    "APPINSIGHTS_INSTRUMENTATIONKEY"        = azurerm_application_insights.funcdeploy.instrumentation_key
+    "APPLICATIONINSIGHTS_CONNECTION_STRING" = azurerm_application_insights.funcdeploy.connection_string
+    "HASH"                                  = filebase64sha256(var.funcget)
+    "WEBSITE_RUN_FROM_PACKAGE"              = "https://${azurerm_storage_account.funcdeploy.name}.blob.core.windows.net/${azurerm_storage_container.storage_container.name}/${azurerm_storage_blob.storage_blob.name}${data.azurerm_storage_account_sas.storage_sas.sas}"
+  }
 
   # Enable if you need Managed Identity
   # identity {

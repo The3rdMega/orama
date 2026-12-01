@@ -23,6 +23,7 @@ module.exports = async function (context, req) {
       
         if (errorResponse.length){
           context.res.status(500).send({errors:errorResponse});
+          return
         }
           
         let result = null
