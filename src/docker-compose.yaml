@@ -17,6 +17,7 @@ services:
       - ./data/logs/provisions:/logs
       - ./data/provisions:/provisions
       - /usr/logs/orchestrator:/tmp/logs
+      - ~/.azure:/root/.azure
     environment:
       - ENVIRONMENT=${ENVIRONMENT}
       - REACT_APP_PORT=3200
