@@ -4,6 +4,7 @@ module.exports = async function (context, req) {
 
     if (!AZURE_STORAGE_CONNECTION_STRING) {
       context.res.status(500).send("Azure Storage Connection string not found");
+      return
     }
     
     const blobServiceClient = BlobServiceClient.fromConnectionString(
@@ -13,7 +14,7 @@ module.exports = async function (context, req) {
     const containerName = "items";
     const containerClient = blobServiceClient.getContainerClient(containerName);
     try {
-    const createContainerResponse = await containerClient.create();
+    const createContainerResponse = await containerClient.createIfNotExists();
     } catch(e){
       console.error(e)
     }
@@ -33,7 +34,8 @@ module.exports = async function (context, req) {
           try{
             content = JSON.parse(downloaded.toString())
           } catch(e){
-            context.res.status(500).send(e); 
+            context.res.status(500).send(e);
+            return
           }
           content.id = file.replace(".json","")
           items.push(content)
@@ -49,7 +51,7 @@ module.exports = async function (context, req) {
           id = Math.floor(id)
           const blobName = `${id}.json`
           const blockBlobClient = containerClient.getBlockBlobClient(blobName);
-          const uploadBlobResponse = await blockBlobClient.upload(data, data.length);
+          const uploadBlobResponse = await blockBlobClient.upload(data, Buffer.byteLength(data));
           context.res.status(200).send({result:`Created new item: ${id}`});  
         } else {
           context.res.status(500).send({error:"body is not defined"});
