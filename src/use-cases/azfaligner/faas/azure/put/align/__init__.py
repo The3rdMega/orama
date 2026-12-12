@@ -484,7 +484,6 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
                 json.dumps({"error":"Failed connecting to Blob Storage - Check your connection string"}),
                 status_code=500
         )
-            _
         _s1 = event["s1"]
         _s2 = event["s2"]
         _t1 = event["t1"]
