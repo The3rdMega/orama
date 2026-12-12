@@ -1,3 +1,15 @@
+terraform {
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 4.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.6"
+    }
+  }
+}
 provider "azurerm" {
   features {
     resource_group {
@@ -5,8 +17,8 @@ provider "azurerm" {
     }
   }
   
-  client_id = var.CLIENT_ID
-  client_secret = var.CLIENT_SECRET
+  client_id       = var.CLIENT_ID != "" ? var.CLIENT_ID : null
+  client_secret   = var.CLIENT_SECRET != "" ? var.CLIENT_SECRET : null
   subscription_id = var.SUBSCRIPTION_ID
   tenant_id = var.TENANT_ID
 }
