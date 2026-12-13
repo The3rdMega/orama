@@ -26,6 +26,7 @@ variable "location" {
 
 variable "instancetype" {
   type = string
+  default = "Standard_D4s_v3"
 }
 
 variable "image_publisher" {
