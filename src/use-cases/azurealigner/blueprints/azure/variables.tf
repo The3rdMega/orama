@@ -1,5 +1,5 @@
 variable "USECASE" {
-  type = string
+  type    = string
   default = "azurealigner"
 }
 
@@ -20,7 +20,7 @@ variable "TENANT_ID" {
 }
 
 variable "location" {
-  type = string
+  type    = string
   default = "West US"
 }
 
@@ -29,21 +29,21 @@ variable "instancetype" {
 }
 
 variable "image_publisher" {
-  type = string
+  type    = string
   default = "Canonical"
 }
 
 variable "image_offer" {
-  type = string
-  default = "UbuntuServer"
+  type    = string
+  default = "0001-com-ubuntu-server-jammy"
 }
 
 variable "image_sku" {
-  type = string
-  default = "16.04-LTS"
+  type    = string
+  default = "22_04-lts"
 }
 
 variable "image_version" {
-  type = string
+  type    = string
   default = "latest"
 }
